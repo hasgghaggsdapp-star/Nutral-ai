@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "DeveloperClaim": {
+      "title": "DeveloperClaim",
+      "description": "Singleton document recording the first Gmail user who claimed the Developer role.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the first user (Developer).",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "claimedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when Developer role was claimed."
+        }
+      },
+      "required": ["uid", "claimedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered Gmail user profile with role and usage counters.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Gmail address.",
+          "minLength": 3,
+          "maxLength": 256
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google account.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Google profile photo URL or empty string.",
+          "maxLength": 512
+        },
+        "role": {
+          "type": "string",
+          "enum": ["developer", "user"],
+          "description": "Role assigned on first login (first user = developer, others = user)."
+        },
+        "chatCount": {
+          "type": "integer",
+          "description": "Number of chat conversations created by this user."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Number of messages sent/received by this user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation server timestamp."
+        },
+        "lastActiveAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last activity server timestamp."
+        }
+      },
+      "required": ["uid", "email", "displayName", "photoURL", "role", "chatCount", "messageCount", "createdAt", "lastActiveAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "A cloud AI conversation thread owned by a user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document ID of the chat thread.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Owner Gmail address for developer inspection.",
+          "minLength": 3,
+          "maxLength": 256
+        },
+        "userName": {
+          "type": "string",
+          "description": "Owner display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Selected cloud AI model identifier.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "reasoningMode": {
+          "type": "string",
+          "enum": ["fast", "balanced", "deep", "max"],
+          "description": "Selected cloud reasoning level."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total messages in this thread."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Short preview of the latest message.",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thread creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last message timestamp."
+        }
+      },
+      "required": ["id", "userId", "userEmail", "userName", "title", "modelId", "reasoningMode", "messageCount", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message inside a chat thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Message ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chatId": {
+          "type": "string",
+          "description": "Parent chat thread ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Message author role."
+        },
+        "content": {
+          "type": "string",
+          "description": "Message text content.",
+          "minLength": 1,
+          "maxLength": 32000
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Model ID used for this message.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "reasoningMode": {
+          "type": "string",
+          "enum": ["fast", "balanced", "deep", "max"],
+          "description": "Reasoning mode used for this message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Message creation server timestamp."
+        }
+      },
+      "required": ["id", "chatId", "userId", "role", "content", "modelId", "reasoningMode", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/system/{docId}": {
+      "schema": { "$ref": "#/entities/DeveloperClaim" },
+      "description": "Singleton developer claim document at /system/developer."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles indexed by Firebase Auth UID. Readable by owner and developer."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Cloud AI conversation threads. Readable/writable by owner; readable/deletable by developer."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a chat thread. Inherit ownership from parent chat or developer access."
+    }
+  }
+}

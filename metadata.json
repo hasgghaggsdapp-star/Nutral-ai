@@ -1,0 +1,8 @@
+{
+  "name": "Veloce Cloud",
+  "description": "Cloud AI workspace with Gmail sign-in, first-user Developer console, and installable mobile app support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
